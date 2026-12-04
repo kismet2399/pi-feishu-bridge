@@ -251,6 +251,26 @@ Windows PATH 加入 C:\Program Files\Git\bin
 
 ***
 
+## pi-web-ui 界面插件：群绑定（可选）
+
+想在 pi-web-ui 里把某个对话直接绑定到飞书群（该群 `@机器人` 都续到这条会话的上下文），需要额外装一个界面插件：
+
+```bash
+pi-web-ui install kismet2399/pi-feishu-bridge/web-plugin
+```
+
+装完刷新浏览器，对话页右上角出现「🔗 群聊」。首装不用 `--force`；升级已装的用 `--force`（会先备份、保留 `storage.json` 等状态文件）。
+
+前提三条，缺一个就白装：
+
+1. 已装 pi-web-ui（`~/.pi-web/plugins/` 存在）
+2. 本机有飞书应用凭证 `~/.pi/agent/feishu/config.pi.json`（`/feishu setup` 生成），否则按钮能点但群列表拉不出来
+3. 已装本包（飞书桥）—— 插件只负责**写**绑定表，真正按绑定**路由消息**的是飞书桥
+
+两者通过 `~/.pi/agent/feishu/binds.pi.json` 互通：插件写、飞书桥只读并按 mtime 热加载，绑定后无需重启。详见 [`web-plugin/README.md`](./web-plugin/README.md)。
+
+***
+
 ## Pi 里怎么管理
 
 | 命令                  | 作用                  |

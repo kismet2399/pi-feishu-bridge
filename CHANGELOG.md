@@ -3,6 +3,19 @@
 本 fork 基于 `ax-feishu-bridge@0.4.9`（上游 2026-08 后停止更新）。
 以下改动在代码中以 `[patch:xxx]` 注释标注，可用同目录的补丁脚本重放。
 
+## [1.1.0] - 2026-12-04
+
+### 新增
+
+- **附带 pi-web-ui 界面插件 `web-plugin/`**（feishu-bind）：对话页右上角「🔗 群聊」按钮，把当前会话绑定到飞书群 —— 该群 `@机器人` 续到这条会话的上下文，解绑回落到该群原会话。早期为本地独立插件，本次原样迁入本仓库分发，代码未改动
+- 安装：`pi-web-ui install kismet2399/pi-feishu-bridge/web-plugin`
+- `package.json` 的 `files` 增加 `web-plugin`，随 npm 包一并分发
+
+### 说明
+
+- `pi install npm:@kismet2496/pi-feishu-bridge` 只会加载 `pi.extensions` 声明的飞书桥；`web-plugin/` 不是 Pi 的资源目录，也不会被 `pi` 加载，需要 pi-web-ui 侧单独安装
+- 两者通过 `~/.pi/agent/feishu/binds.pi.json` 互通：插件写、飞书桥只读并按 mtime 热加载
+
 ## [1.0.2] - 2026-11-24
 
 ### 文档

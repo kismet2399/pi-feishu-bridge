@@ -1,0 +1,25 @@
+{
+	"id": "feishu-bind",
+	"name": "飞书群绑定",
+	"version": "0.1.0",
+	"icon": "🔗",
+	"description": "把当前会话绑定到飞书群：绑定后该群所有 @机器人 都续到这条会话的上下文；也可在这里解绑。绑定写入 ~/.pi/agent/feishu/binds.pi.json，飞书侧按 mtime 热加载，立即生效，无需重启。",
+	"descriptionEn": "Bind the current conversation to a Feishu group chat: every @bot message in that group continues this conversation's context. Binds are stored in ~/.pi/agent/feishu/binds.pi.json and hot-reloaded by the Feishu bridge.",
+	"apiVersion": 2,
+	"permissions": ["ui", "http"],
+	"view": false,
+	"ui": {
+		"chat.header": [
+			{
+				"id": "open",
+				"label": "🔗 群聊",
+				"labelEn": "🔗 Group",
+				"kind": "action",
+				"action": "feishu-bind:open",
+				"order": 20,
+				"hint": "绑定/解绑当前会话对应的飞书群（群里 @机器人 续到这条会话）",
+				"hintEn": "Bind or unbind the Feishu group chat for this conversation"
+			}
+		]
+	}
+}
